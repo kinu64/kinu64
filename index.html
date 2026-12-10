@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>きぬ | Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #F5F1EB;
+        --card-bg: #FAF8F5;
+        --text-main: #2C2825;
+        --text-sub: #7A7269;
+        --accent-color: #B89F8D;
+        --border-color: #E6DFD5;
+        --btn-bg: #EFEAE2;
+        --btn-hover: #2C2825;
+        --btn-hover-text: #FAF8F5;
+      }
+      
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        background: var(--bg-color);
+        color: var(--text-main);
+        font-family: 'Plus Jakarta Sans','Noto Sans JP',sans-serif;
+        line-height: 1.7;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      .container {
+        width: 100%;
+        max-width: 500px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 28px;
+        padding: 48px 32px 36px;
+        box-shadow: 0 20px 40px rgba(44,40,37,.04);
+        animation: fadeIn .8s ease-out;
+      }
+      
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+      
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .profile-header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      
+      .profile-banner {
+        display: block;
+        width: 100%;
+        height: 150px;
+        border-radius: 16px;
+        object-fit: cover;
+        object-position: center 35%;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 12px rgba(44,40,37,.06);
+        margin-bottom: 16px;
+        background: #E6DFD5;
+      }
+      
+      .name {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        margin-bottom: 4px;
+      }
+      
+      .role {
+        font-size: .85rem;
+        color: var(--text-sub);
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      
+      .bio {
+        font-size: .92rem;
+        color: var(--text-main);
+        text-align: left;
+        background: var(--bg-color);
+        padding: 16px 20px;
+        border-radius: 16px;
+      }
+      
+      .section-title {
+        font-size: .75rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin: 32px 0 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border-color);
+      }
+      
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .link-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+        background: var(--btn-bg);
+        color: var(--text-main);
+        padding: 16px 22px;
+        border-radius: 16px;
+        font-weight: 500;
+        font-size: .95rem;
+        border: 1px solid transparent;
+        transition: all .25s cubic-bezier(.25,.8,.25,1);
+      }
+      
+      .link-btn:hover {
+        background: var(--btn-hover);
+        color: var(--btn-hover-text);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(44,40,37,.1);
+      }
+      
+      .link-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      
+      .link-sub {
+        font-size: .78rem;
+        opacity: .7;
+      }
+      
+      .arrow {
+        font-size: 1.1rem;
+        transition: transform .25s ease;
+      }
+      
+      .link-btn:hover .arrow {
+        transform: translateX(4px);
+      }
+      
+      .timeline {
+        position: relative;
+        padding-left: 22px;
+        margin-left: 6px;
+      }
+      
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: var(--border-color);
+      }
+      
+      .timeline-item {
+        position: relative;
+        padding-bottom: 18px;
+      }
+      
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -26px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        border: 2px solid var(--card-bg);
+        box-shadow: 0 0 0 2px var(--accent-color);
+      }
+      
+      .timeline-item.current::after {
+        content: "";
+        position: absolute;
+        left: -26px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--accent-color);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: currentRipple 1.8s ease-out infinite;
+      }
+      
+      @keyframes currentRipple {
+        0% {
+          transform: scale(1);
+          opacity: .75;
+        }
+      
+        100% {
+          transform: scale(3.8);
+          opacity: 0;
+        }
+      }
+      
+      .timeline-item.unknown::before {
+        background: var(--border-color);
+        box-shadow: 0 0 0 2px var(--border-color);
+      }
+      
+      .timeline-year {
+        display: inline-block;
+        font-size: .75rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        background: var(--bg-color);
+        padding: 2px 10px;
+        border-radius: 999px;
+        margin-bottom: 4px;
+        letter-spacing: .04em;
+      }
+      
+      .timeline-content {
+        font-size: .9rem;
+        color: var(--text-main);
+        line-height: 1.55;
+      }
+      
+      footer {
+        text-align: center;
+        margin-top: 36px;
+        font-size: .75rem;
+        color: var(--text-sub);
+      }
+      
+      .copy-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translate(-50%,12px);
+        padding: 10px 18px;
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        background: var(--card-bg);
+        color: var(--text-main);
+        box-shadow: 0 8px 24px rgba(44,40,37,.1);
+        font-size: .85rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease,transform .25s ease;
+        z-index: 1000;
+      }
+      
+      .copy-toast.show {
+        opacity: 1;
+        transform: translate(-50%,0);
+      }
+      
+      @media(max-width:520px) {
+        body {
+          padding: 20px 12px;
+        }
+      
+        .container {
+          padding: 34px 20px 28px;
+          border-radius: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="profile-header">
+        <img src="https://github.com/kinu221122/kinu64/blob/main/header.jpg?raw=true" alt="プロフィールヘッダー" class="profile-banner">
+        <h1 class="name">きぬ</h1>
+        <p class="role">ガジェット集め・動画編集</p>
+        <p class="bio">はじめまして！「きぬ」です！<br/>趣味でゲームをしたりガジェットを集めてる人です。</p>
+      </header>
+      <section>
+        <h2 class="section-title">Social Links</h2>
+        <div class="links">
+          <a href="https://x.com/kinu221122" target="_blank" rel="noopener noreferrer" class="link-btn"><div class="link-left"><span>X (Twitter)</span><span class="link-sub">@kinu221122</span></div><span class="arrow">→</span></a>
+          <a href="#" class="link-btn" id="discord-copy" role="button" aria-label="Discord ID kinu64 をコピー"><div class="link-left"><span>Discord</span><span class="link-sub">@kinu64</span></div><span class="arrow">→</span></a>
+          <a href="https://www.youtube.com/@kinu衣" target="_blank" rel="noopener noreferrer" class="link-btn"><div class="link-left"><span>YouTube</span><span class="link-sub">@kinu衣</span></div><span class="arrow">→</span></a>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">Devices</h2>
+        <div class="links">
+          <a href="devices.html" class="link-btn"><div class="link-left"><span>所有デバイス一覧</span><span class="link-sub">PC / Smartphone</span></div><span class="arrow">→</span></a>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">History</h2>
+        <div class="timeline">
+          <div class="timeline-item current">
+            <span class="timeline-year">2026</span>
+            <p class="timeline-content">スマホを購入しまくる</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2024</span>
+            <p class="timeline-content">広島県呉市に引っ越す</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2022</span>
+            <p class="timeline-content">PC関連に手を出し始める</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2021</span>
+            <p class="timeline-content">中古ショップなどでタブレットを集め始める</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2020</span>
+            <p class="timeline-content">親からiPod Touchを購入してもらい、iPodを集めだす</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2019</span>
+            <p class="timeline-content">誕生日プレゼントにパソコンを購入してもらい、興味を持つ</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2018</span>
+            <p class="timeline-content">広島市の翠町に引っ越す</p>
+          </div>
+          <div class="timeline-item unknown">
+            <span class="timeline-year">不明</span>
+            <p class="timeline-content">親からGalaxy S(初代)をもらい、スマホ関連に興味を持つ</p>
+          </div>
+          <div class="timeline-item unknown">
+            <span class="timeline-year">不明</span>
+            <p class="timeline-content">広島県福山市に引っ越す</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2010</span>
+            <p class="timeline-content">広島市の牛田新町に生まれる</p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        © 2026 きぬ / kinu All Rights Reserved
+      </footer>
+    </main>
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+      コピーしました
+    </div>
+    <script>
+          const discordCopy = document.getElementById('discord-copy');
+          const copyToast = document.getElementById('copy-toast');
+          let copyToastTimer;
+      
+          function showToast() {
+            copyToast.classList.add('show');
+            clearTimeout(copyToastTimer);
+            copyToastTimer = setTimeout(() => {
+              copyToast.classList.remove('show');
+            }, 1800);
+          }
+      
+          discordCopy.addEventListener('click', async (event) => {
+            event.preventDefault();
+      
+            try {
+              await navigator.clipboard.writeText('kinu64');
+              showToast();
+            } catch (error) {
+              const temporaryInput = document.createElement('textarea');
+              temporaryInput.value = 'kinu64';
+              temporaryInput.style.position = 'fixed';
+              temporaryInput.style.opacity = '0';
+              document.body.appendChild(temporaryInput);
+              temporaryInput.select();
+      
+              try {
+                if (document.execCommand('copy')) {
+                  showToast();
+                }
+              } finally {
+                temporaryInput.remove();
+              }
+            }
+          });
+      
+    </script>
+  </body>
+</html>
