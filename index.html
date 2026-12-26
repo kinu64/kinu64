@@ -96,12 +96,57 @@
       }
       
       .bio {
-        font-size: .92rem;
+        font-size: .9rem;
         color: var(--text-main);
         text-align: left;
         background: var(--bg-color);
-        padding: 16px 20px;
+        padding: 18px 20px;
         border-radius: 16px;
+        border: 1px solid var(--border-color);
+      }
+
+      .bio-lead {
+        margin-bottom: 14px;
+        line-height: 1.75;
+      }
+
+      .bio-details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-color);
+      }
+
+      .bio-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: .85rem;
+      }
+
+      .bio-label {
+        flex-shrink: 0;
+        font-size: .7rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 2px 8px;
+        border-radius: 999px;
+        letter-spacing: .04em;
+      }
+
+      .bio-text {
+        color: var(--text-main);
+        line-height: 1.5;
+      }
+
+      .bio-quote {
+        font-size: .78rem;
+        color: var(--text-sub);
+        font-style: italic;
+        margin-left: 4px;
       }
       
       .section-title {
@@ -306,10 +351,22 @@
         <h1 class="name">きぬ</h1>
         <p class="role">ガジェット集め・動画編集・旅
         </p>
-        <p class="bio">はじめまして！「きぬ」です！<br/>趣味でゲームをしたりガジェットを集めてる人です。<br>たまに一人旅もしながらのんびり過ごしています。
-いつかHuawei Mate XTを買えることを目標に生活しています。
-Neurosama推し
-"FILTERED"</p>
+        <div class="bio">
+          <p class="bio-lead">
+            はじめまして！「きぬ」です！<br>
+            趣味でゲームをしたり、ガジェットを集めたりしながら、たまに一人旅をしてのんびり過ごしています。
+          </p>
+          <div class="bio-details">
+            <div class="bio-row">
+              <span class="bio-label">GOAL</span>
+              <span class="bio-text">いつか Huawei Mate XT を買うこと</span>
+            </div>
+            <div class="bio-row">
+              <span class="bio-label">推し</span>
+              <span class="bio-text">Neuro-sama <span class="bio-quote">"FILTERED"</span></span>
+            </div>
+          </div>
+        </div>
       </header>
       <section>
         <h2 class="section-title">Social Links</h2>
